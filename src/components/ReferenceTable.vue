@@ -42,13 +42,13 @@ const hasGroup = () => !!props.data.columnGroup
         </tr>
         <tr>
           <th v-if="!hasGroup()" class="roll-col">{{ dieLabel() }}</th>
-          <th v-for="(col, i) in props.data.columns" :key="col" class="col-header">
+          <th v-for="(col, i) in props.data.columns" :key="i" class="col-header">
             <template v-if="props.data.columnIcons">
               <div class="col-icon">
                 <span v-if="props.data.columnIcons[i]?.startsWith('<')" v-html="props.data.columnIcons[i]" />
                 <template v-else>{{ props.data.columnIcons[i] }}</template>
               </div>
-              <div class="col-text">{{ col }}</div>
+              <div v-if="col" class="col-text">{{ col }}</div>
             </template>
             <template v-else>{{ col }}</template>
           </th>

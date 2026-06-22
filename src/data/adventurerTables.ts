@@ -1,27 +1,13 @@
 import type { TableData } from '../types/game'
+import shield0 from '../assets/icons/shield-0.svg?raw'
+import shield1 from '../assets/icons/shield-1.svg?raw'
+import shield2 from '../assets/icons/shield-2.svg?raw'
+import shield3 from '../assets/icons/shield-3.svg?raw'
+import shield4 from '../assets/icons/shield-4.svg?raw'
 
-const P = 'M 1,1 L 15,1 L 15,13 L 8,19 L 1,13 Z'
-const CP = `style="clip-path: path('${P}')"`
-const FILL = `<path d="${P}" fill="white" stroke="currentColor" stroke-width="1.5"/>`
-const bar = (x1: number, y1: number, x2: number, y2: number) =>
-  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="black" stroke-width="2.5" ${CP}/>`
-const svg = (inner: string) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 20" style="height:18px;width:auto;vertical-align:middle">${inner}</svg>`
+export const SHIELDS = [shield0, shield1, shield2, shield3, shield4]
 
-export const SHIELDS = [
-  // None: outline only
-  svg(`<path d="${P}" fill="none" stroke="currentColor" stroke-width="1.5"/>`),
-  // Low: filled
-  svg(FILL),
-  // Moderate: filled + NW→SE diagonal bar
-  svg(`${FILL}${bar(0, 0, 16, 21)}`),
-  // High: filled + crossed diagonal bars
-  svg(`${FILL}${bar(0, 0, 16, 21)}${bar(16, 0, 0, 21)}`),
-  // Highest: filled + crossed diagonals + vertical bar
-  svg(`${FILL}${bar(0, 0, 16, 21)}${bar(16, 0, 0, 21)}${bar(8, 0, 8, 21)}`),
-]
-
-const SHIELD_LABELS = ['None', 'Low', 'Moderate', 'High', 'Highest']
+const SHIELD_LABELS = ['', '', '', '', '']
 
 export const combatTable: TableData = {
   columnGroup: 'Weapon',
@@ -49,7 +35,7 @@ export const combatTable: TableData = {
 
 export const skillTable: TableData = {
   columnGroup: 'Difficulty',
-  columns: ['Low', 'Moderate', 'High', 'Highest'],
+  columns: ['', '', '', ''],
   columnIcons: SHIELDS.slice(1),
   rows: [
     { roll: '< 1', values: ['*FAIL', '*FAIL', '*FAIL', '*FAIL'] },
