@@ -74,7 +74,10 @@ const hasGroup = () => !!props.data.columnGroup
       </tbody>
     </table>
     <ul v-if="props.data.footnotes.length" class="footnotes">
-      <li v-for="note in props.data.footnotes" :key="note">{{ note }}</li>
+      <li v-for="note in props.data.footnotes" :key="note" class="footnote-item">
+        <span class="footnote-marker">{{ note.match(/^\*+/)?.[0] ?? '' }}</span>
+        <span>{{ note.replace(/^\*+/, '') }}</span>
+      </li>
     </ul>
   </div>
 </template>
@@ -171,8 +174,19 @@ const hasGroup = () => !!props.data.columnGroup
   margin: 0.4rem 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.65rem;
+  font-size: 0.91rem;
   color: var(--color-text-muted);
   line-height: 1.4;
+}
+
+.footnote-item {
+  display: flex;
+}
+
+.footnote-marker {
+  flex-shrink: 0;
+  width: 1.4em;
+  text-align: right;
+  padding-right: 0.25em;
 }
 </style>
