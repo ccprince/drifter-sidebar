@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useGameStore } from '../stores/game'
+import { eventTables, lookupEvent } from '../data/eventTables'
 
 const store = useGameStore()
 const statusLabel = computed(() => store.variant.statusLabel)
 const statusOptions = computed(() => store.variant.statusOptions)
 
+const lastBonus = ref<string | undefined>(undefined)
+
 function roll() {
-  // placeholder — real event table logic TBD
   const n = Math.floor(Math.random() * 100) + 1
-  store.setLastEvent(`E${String(n).padStart(3, '0')}`)
+  const result = lookupEvent(eventTables[store.variant.id], n, store.statusIndex)
+  store.setLastEvent(result.event)
+  lastBonus.value = result.bonus
 }
 </script>
 
@@ -34,6 +38,7 @@ function roll() {
     <div class="roll-row">
       <button class="roll-btn" @click="roll">Roll Event</button>
       <span class="event-result">{{ store.lastEvent ?? '—' }}</span>
+      <span v-if="lastBonus" class="event-bonus">{{ lastBonus }}</span>
     </div>
   </section>
 </template>
@@ -122,5 +127,11 @@ function roll() {
   color: var(--color-heading);
   letter-spacing: 0.05em;
   min-width: 3.5rem;
+}
+
+.event-bonus {
+  font-size: 0.78rem;
+  color: var(--color-heading);
+  font-style: italic;
 }
 </style>
