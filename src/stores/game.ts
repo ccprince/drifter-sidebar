@@ -27,6 +27,7 @@ export const useGameStore = defineStore('game', () => {
 
   function setStatus(index: number) {
     statusIndex.value = index
+    persist()
   }
 
   function setLastEvent(event: string | null) {
@@ -46,7 +47,7 @@ export const useGameStore = defineStore('game', () => {
   function persist() {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ variantId: variantId.value, poi: poi.value }),
+      JSON.stringify({ variantId: variantId.value, statusIndex: statusIndex.value, poi: poi.value }),
     )
   }
 
@@ -54,9 +55,20 @@ export const useGameStore = defineStore('game', () => {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return
     try {
-      const data = JSON.parse(raw) as { variantId?: GameVariant; poi?: PoiEntry[] }
+      const data = JSON.parse(raw) as {
+        variantId?: GameVariant
+        statusIndex?: number
+        poi?: PoiEntry[]
+      }
       if (data.variantId && variants.some((v) => v.id === data.variantId)) {
         variantId.value = data.variantId
+      }
+      if (
+        typeof data.statusIndex === 'number' &&
+        data.statusIndex >= 0 &&
+        data.statusIndex < variant.value.statusOptions.length
+      ) {
+        statusIndex.value = data.statusIndex
       }
       if (Array.isArray(data.poi) && data.poi.length === 5) {
         poi.value = data.poi

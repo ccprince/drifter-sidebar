@@ -6,9 +6,9 @@ const FILL = `<path d="${P}" fill="white" stroke="currentColor" stroke-width="1.
 const bar = (x1: number, y1: number, x2: number, y2: number) =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="black" stroke-width="2.5" ${CP}/>`
 const svg = (inner: string) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 20" style="height:1.1em;width:auto;vertical-align:middle">${inner}</svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 20" style="height:18px;width:auto;vertical-align:middle">${inner}</svg>`
 
-const SHIELDS = [
+export const SHIELDS = [
   // None: outline only
   svg(`<path d="${P}" fill="none" stroke="currentColor" stroke-width="1.5"/>`),
   // Low: filled

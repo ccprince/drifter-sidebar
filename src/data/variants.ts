@@ -4,20 +4,24 @@ import {
   skillTable as drifterSkill,
   lootTable as drifterLoot,
   lootEventTable as drifterLootEvents,
+  SUIT_ICONS,
 } from './drifterTables'
 import { combatTable as starCombat, skillTable as starSkill, lucreTable } from './starDrifterTables'
 import {
   combatTable as advCombat,
   skillTable as advSkill,
   treasureTable as advTreasure,
+  SHIELDS,
 } from './adventurerTables'
+
+const STAR_ICONS = ['\u{1F7C0}', '\u{1F7C4}', '✶', '✹']
 
 export const variants: VariantConfig[] = [
   {
     id: 'drifter',
     name: 'Drifter',
     statusLabel: 'Bounty',
-    statusOptions: ['None', '♣', '♦', '♥', '♠'],
+    statusOptions: SUIT_ICONS,
     tables: [
       { id: 'combat', label: 'Combat', data: drifterCombat },
       { id: 'skill', label: 'Skill', data: drifterSkill },
@@ -29,7 +33,7 @@ export const variants: VariantConfig[] = [
     id: 'star-drifter',
     name: 'Star Drifter',
     statusLabel: 'Notoriety',
-    statusOptions: ['None', '1', '2', '3', '4'],
+    statusOptions: STAR_ICONS,
     tables: [
       { id: 'combat', label: 'Combat', data: starCombat },
       { id: 'skill', label: 'Skill', data: starSkill },
@@ -40,7 +44,7 @@ export const variants: VariantConfig[] = [
     id: 'adventurer',
     name: 'Adventurer',
     statusLabel: 'Aura Shield',
-    statusOptions: ['None', '1', '2', '3', '4'],
+    statusOptions: SHIELDS.slice(1),
     tables: [
       { id: 'combat', label: 'Combat', data: advCombat },
       { id: 'skill', label: 'Skill', data: advSkill },

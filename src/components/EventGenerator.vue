@@ -26,9 +26,8 @@ function roll() {
           class="status-btn"
           :class="{ active: store.statusIndex === i }"
           @click="store.setStatus(i)"
-        >
-          {{ opt }}
-        </button>
+          v-html="opt"
+        />
       </div>
     </div>
 
@@ -75,8 +74,8 @@ function roll() {
 }
 
 .status-btn {
-  padding: 0.2rem 0.5rem;
-  font-size: 0.82rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 1.35rem;
   border: 1px solid var(--color-border);
   border-radius: 4px;
   background: var(--color-input-bg);
