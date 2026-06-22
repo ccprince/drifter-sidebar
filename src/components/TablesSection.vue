@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useGameStore } from '../stores/game'
+import ReferenceTable from './ReferenceTable.vue'
 
 const store = useGameStore()
 const tables = computed(() => store.variant.tables)
@@ -11,6 +12,9 @@ watch(tables, (newTables) => {
 })
 
 const activeLabel = computed(() => tables.value.find((t) => t.id === activeTab.value)?.label ?? '')
+const activeTableData = computed(
+  () => tables.value.find((t) => t.id === activeTab.value)?.data ?? null,
+)
 </script>
 
 <template>
@@ -27,7 +31,8 @@ const activeLabel = computed(() => tables.value.find((t) => t.id === activeTab.v
       </button>
     </div>
     <div class="table-content">
-      <p class="placeholder">{{ activeLabel }} table — coming soon.</p>
+      <ReferenceTable v-if="activeTableData" :data="activeTableData" />
+      <p v-else class="placeholder">{{ activeLabel }} table — coming soon.</p>
     </div>
   </section>
 </template>

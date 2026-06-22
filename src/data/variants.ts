@@ -1,4 +1,5 @@
 import type { VariantConfig } from '../types/game'
+import { combatTable, skillTable, lucreTable } from './starDrifterTables'
 
 export const variants: VariantConfig[] = [
   {
@@ -18,9 +19,9 @@ export const variants: VariantConfig[] = [
     statusLabel: 'Notoriety',
     statusOptions: ['None', '1', '2', '3', '4'],
     tables: [
-      { id: 'combat', label: 'Combat' },
-      { id: 'skill', label: 'Skill' },
-      { id: 'treasure', label: 'Treasure' },
+      { id: 'combat', label: 'Combat', data: combatTable },
+      { id: 'skill', label: 'Skill', data: skillTable },
+      { id: 'lucre', label: 'Lucre', data: lucreTable },
     ],
   },
   {

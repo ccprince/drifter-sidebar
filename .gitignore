@@ -8,3 +8,5 @@ pnpm-debug.log
 .pnpm-store/
 
 dist/
+
+docs/pdf/

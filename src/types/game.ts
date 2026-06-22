@@ -1,8 +1,22 @@
 export type GameVariant = 'drifter' | 'star-drifter' | 'adventurer'
 
+export interface TableRow {
+  roll: string
+  values: string[]
+}
+
+export interface TableData {
+  columnGroup: string
+  columns: string[]
+  columnIcons?: string[]
+  rows: TableRow[]
+  footnotes: string[]
+}
+
 export interface TableConfig {
   id: string
   label: string
+  data?: TableData
 }
 
 export interface VariantConfig {
