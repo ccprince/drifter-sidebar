@@ -27,7 +27,7 @@ function onHexBlur(event: Event) {
   let val = input.value
   const match = val.match(/^(\d{1,2})-(\d{1,2})$/)
   if (match) {
-    val = `${match[1].padStart(2, '0')}-${match[2].padStart(2, '0')}`
+    val = `${match[1]!.padStart(2, '0')}-${match[2]!.padStart(2, '0')}`
   }
   if (val !== input.value) {
     input.value = val
@@ -58,7 +58,7 @@ function onEventBlur(event: Event) {
   }
   const match = val.match(/^E(\d{1,3})$/)
   if (match) {
-    val = 'E' + match[1].padStart(3, '0')
+    val = 'E' + match[1]!.padStart(3, '0')
   }
   if (val !== input.value) {
     input.value = val
