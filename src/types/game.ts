@@ -9,6 +9,7 @@ export interface TableData {
   columnGroup: string
   columns: string[]
   columnIcons?: string[]
+  dieLabel?: string
   rows: TableRow[]
   footnotes: string[]
 }

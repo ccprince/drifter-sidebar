@@ -4,39 +4,50 @@ import type { TableData } from '../types/game'
 const props = defineProps<{ data: TableData }>()
 
 function cellClass(value: string): string {
-  const base = value.replace(/\*+$/, '')
-  if (base === 'MISS' || base === 'FAIL') return 'cell-bad'
-  if (base === 'PASS') return 'cell-good'
-  if (base === 'LD') return 'cell-ld'
-  if (base === 'MD') return 'cell-md'
-  if (base === 'HD') return 'cell-hd'
-  if (base === 'DD' || base === 'D') return 'cell-dd'
+  const base = value.replace(/^\*+/, '').replace(/\*+$/, '')
+  if (base === 'MISS' || base === 'Miss' || base === 'FAIL' || base === 'Fail') return 'cell-bad'
+  if (base === 'PASS' || base === 'Pass') return 'cell-good'
+  if (base === 'LD' || base === 'LW') return 'cell-ld'
+  if (base === 'MD' || base === 'MW') return 'cell-md'
+  if (base === 'HD' || base === 'HW') return 'cell-hd'
+  if (base === 'DD' || base === 'DW' || base === 'D') return 'cell-dd'
   return ''
 }
 
-function cellParts(value: string): { text: string; sup: string } {
-  const match = value.match(/^(.*?)(\*+)$/)
-  if (match?.[1] !== undefined && match?.[2] !== undefined) {
-    return { text: match[1], sup: match[2] }
+function cellParts(value: string): { text: string; leadingSup: string; trailingSup: string } {
+  const leading = value.match(/^(\*+)(.+)$/)
+  if (leading?.[1] !== undefined && leading?.[2] !== undefined) {
+    return { text: leading[2], leadingSup: leading[1], trailingSup: '' }
   }
-  return { text: value, sup: '' }
+  const trailing = value.match(/^(.+?)(\*+)$/)
+  if (trailing?.[1] !== undefined && trailing?.[2] !== undefined) {
+    return { text: trailing[1], leadingSup: '', trailingSup: trailing[2] }
+  }
+  return { text: value, leadingSup: '', trailingSup: '' }
 }
+
+const dieLabel = () => props.data.dieLabel ?? 'D10'
+const hasGroup = () => !!props.data.columnGroup
 </script>
 
 <template>
   <div class="ref-table-wrap">
     <table class="ref-table">
       <thead>
-        <tr>
-          <th class="roll-col" rowspan="2">D10</th>
+        <tr v-if="hasGroup()">
+          <th class="roll-col" rowspan="2">{{ dieLabel() }}</th>
           <th :colspan="props.data.columns.length" class="group-header">
             {{ props.data.columnGroup }}
           </th>
         </tr>
         <tr>
+          <th v-if="!hasGroup()" class="roll-col">{{ dieLabel() }}</th>
           <th v-for="(col, i) in props.data.columns" :key="col" class="col-header">
             <template v-if="props.data.columnIcons">
-              <div class="col-icon">{{ props.data.columnIcons[i] }}</div>
+              <div class="col-icon">
+                <span v-if="props.data.columnIcons[i]?.startsWith('<')" v-html="props.data.columnIcons[i]" />
+                <template v-else>{{ props.data.columnIcons[i] }}</template>
+              </div>
               <div class="col-text">{{ col }}</div>
             </template>
             <template v-else>{{ col }}</template>
@@ -52,8 +63,10 @@ function cellParts(value: string): { text: string; sup: string } {
             class="val-cell"
             :class="cellClass(val)"
           >
-            <template v-if="cellParts(val).sup">
-              {{ cellParts(val).text }}<sup>{{ cellParts(val).sup }}</sup>
+            <template v-if="cellParts(val).leadingSup || cellParts(val).trailingSup">
+              <sup v-if="cellParts(val).leadingSup">{{ cellParts(val).leadingSup }}</sup>
+              {{ cellParts(val).text
+              }}<sup v-if="cellParts(val).trailingSup">{{ cellParts(val).trailingSup }}</sup>
             </template>
             <template v-else>{{ val }}</template>
           </td>
