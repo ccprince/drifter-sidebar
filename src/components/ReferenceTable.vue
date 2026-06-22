@@ -87,7 +87,7 @@ const hasGroup = () => !!props.data.columnGroup
 .ref-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.72rem;
+  font-size: 0.94rem;
   font-family: monospace;
 }
 
@@ -135,7 +135,7 @@ const hasGroup = () => !!props.data.columnGroup
 
 .roll-cell {
   color: var(--color-text-muted);
-  font-size: 0.7rem;
+  font-size: 0.91rem;
 }
 
 .val-cell {
