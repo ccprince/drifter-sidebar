@@ -10,6 +10,61 @@ const isEmpty = computed(() => !entry.value.name && !entry.value.hex && !entry.v
 function updateField(field: 'name' | 'hex' | 'event', value: string) {
   store.updatePoi(props.index, { [field]: value })
 }
+
+function onHexInput(event: Event) {
+  const input = event.target as HTMLInputElement
+  let val = input.value
+  const digits = val.replace(/\D/g, '')
+  if (digits.length === 4 && !val.includes('-')) {
+    val = `${digits.slice(0, 2)}-${digits.slice(2)}`
+    input.value = val
+  }
+  updateField('hex', val)
+}
+
+function onHexBlur(event: Event) {
+  const input = event.target as HTMLInputElement
+  let val = input.value
+  const match = val.match(/^(\d{1,2})-(\d{1,2})$/)
+  if (match) {
+    val = `${match[1].padStart(2, '0')}-${match[2].padStart(2, '0')}`
+  }
+  if (val !== input.value) {
+    input.value = val
+    updateField('hex', val)
+  }
+}
+
+function onEventInput(event: Event) {
+  const input = event.target as HTMLInputElement
+  let val = input.value
+  if (val.startsWith('e')) {
+    val = 'E' + val.slice(1)
+  }
+  if (/^\d+$/.test(val)) {
+    val = 'E' + val.slice(0, 3)
+  }
+  if (val !== input.value) {
+    input.value = val
+  }
+  updateField('event', val)
+}
+
+function onEventBlur(event: Event) {
+  const input = event.target as HTMLInputElement
+  let val = input.value
+  if (/^\d+$/.test(val)) {
+    val = 'E' + val.slice(0, 3)
+  }
+  const match = val.match(/^E(\d{1,3})$/)
+  if (match) {
+    val = 'E' + match[1].padStart(3, '0')
+  }
+  if (val !== input.value) {
+    input.value = val
+    updateField('event', val)
+  }
+}
 </script>
 
 <template>
@@ -28,7 +83,8 @@ function updateField(field: 'name' | 'hex' | 'event', value: string) {
       placeholder="00-00"
       maxlength="5"
       :value="entry.hex"
-      @input="updateField('hex', ($event.target as HTMLInputElement).value)"
+      @input="onHexInput($event)"
+      @blur="onHexBlur($event)"
     />
     <input
       class="poi-input event-input"
@@ -36,7 +92,8 @@ function updateField(field: 'name' | 'hex' | 'event', value: string) {
       placeholder="E000"
       maxlength="4"
       :value="entry.event"
-      @input="updateField('event', ($event.target as HTMLInputElement).value)"
+      @input="onEventInput($event)"
+      @blur="onEventBlur($event)"
     />
     <button
       class="clear-btn"
