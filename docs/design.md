@@ -72,3 +72,16 @@ It's a browser-only app, with no need for a back end. Persisting the points of i
 sessions is necessary, but keeping it in local storage is plenty.
 
 The package manager will be `pnpm`.
+
+## Multiple games
+
+There only needs to be one game running at a time. However, the app needs to be able to manage any
+of the three Drifter variants. In each variant:
+
+- The event generator UI needs to include the correct status icons and values. Each variant also has
+  its own table for generating events.
+- The table section will have a different set (and possibly different number) of tables
+- The points of interest section stays the same for all variants.
+
+The user must be able to choose their variant. Doing so is the first step in starting a new game, so
+the app should erase any persisted data and start from scratch.
