@@ -29,7 +29,7 @@ function roll() {
           :key="i"
           class="status-btn"
           :class="{ active: store.statusIndex === i }"
-          @click="store.setStatus(i)"
+          @click="store.setStatus(i); lastBonus = undefined"
           v-html="opt"
         />
       </div>

@@ -27,6 +27,7 @@ export const useGameStore = defineStore('game', () => {
 
   function setStatus(index: number) {
     statusIndex.value = index
+    lastEvent.value = null
     persist()
   }
 
