@@ -1,0 +1,72 @@
+import { defineStore } from 'pinia'
+import { ref, computed } from 'vue'
+import type { GameVariant, PoiEntry } from '../types/game'
+import { variants, defaultVariant } from '../data/variants'
+
+const STORAGE_KEY = 'drifter-sidebar'
+
+function emptyPoi(): PoiEntry {
+  return { name: '', hex: '', event: '' }
+}
+
+export const useGameStore = defineStore('game', () => {
+  const variantId = ref<GameVariant>(defaultVariant!.id)
+  const statusIndex = ref(0)
+  const lastEvent = ref<string | null>(null)
+  const poi = ref<PoiEntry[]>(Array.from({ length: 5 }, emptyPoi))
+
+  const variant = computed(() => variants.find((v) => v.id === variantId.value)!)
+
+  function selectVariant(id: GameVariant) {
+    variantId.value = id
+    statusIndex.value = 0
+    lastEvent.value = null
+    poi.value = Array.from({ length: 5 }, emptyPoi)
+    persist()
+  }
+
+  function setStatus(index: number) {
+    statusIndex.value = index
+  }
+
+  function setLastEvent(event: string | null) {
+    lastEvent.value = event
+  }
+
+  function updatePoi(index: number, updates: Partial<PoiEntry>) {
+    poi.value[index] = { ...poi.value[index], ...updates } as PoiEntry
+    persist()
+  }
+
+  function clearPoi(index: number) {
+    poi.value[index] = emptyPoi()
+    persist()
+  }
+
+  function persist() {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ variantId: variantId.value, poi: poi.value }),
+    )
+  }
+
+  function load() {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return
+    try {
+      const data = JSON.parse(raw) as { variantId?: GameVariant; poi?: PoiEntry[] }
+      if (data.variantId && variants.some((v) => v.id === data.variantId)) {
+        variantId.value = data.variantId
+      }
+      if (Array.isArray(data.poi) && data.poi.length === 5) {
+        poi.value = data.poi
+      }
+    } catch {
+      // ignore malformed storage
+    }
+  }
+
+  load()
+
+  return { variantId, statusIndex, lastEvent, poi, variant, selectVariant, setStatus, setLastEvent, updatePoi, clearPoi }
+})

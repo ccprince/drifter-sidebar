@@ -42,6 +42,11 @@ Three vertically stacked sections (see `docs/design.md` for details):
 3. **Points of Interest** — five slots, each with name (free text), hex number (`02-34` format),
    and event number. Each slot has a clear button. State persisted to local storage.
 
+## Dev server
+
+Never start the dev server (`pnpm dev`) yourself — the user will always have one running already.
+If you need to verify something in the browser, ask the user to check it.
+
 ## Code style
 
 Prettier is enforced on save (VS Code config in `.vscode/settings.json`). Key settings: no
