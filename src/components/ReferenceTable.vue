@@ -154,19 +154,19 @@ const hasGroup = () => !!props.data.columnGroup
 }
 
 .cell-ld {
-  color: #8a7000;
+  color: #b89400;
 }
 
 .cell-md {
-  color: #b05a00;
+  color: #d06600;
 }
 
 .cell-hd {
-  color: #b02020;
+  color: #cc2828;
 }
 
 .cell-dd {
-  color: #6a0000;
+  color: #a80000;
   font-weight: 700;
 }
 
