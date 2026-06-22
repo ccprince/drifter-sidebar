@@ -19,6 +19,7 @@ const activeTableData = computed(
 
 <template>
   <section class="tables-section">
+    <h2 class="section-title">Tables</h2>
     <div class="tab-bar">
       <button
         v-for="table in tables"
@@ -40,6 +41,15 @@ const activeTableData = computed(
 <style scoped>
 .tables-section {
   border-bottom: 1px solid var(--color-border);
+}
+
+.section-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  padding: 0.75rem 0.75rem 0.5rem;
 }
 
 .tab-bar {
