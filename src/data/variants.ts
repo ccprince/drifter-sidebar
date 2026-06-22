@@ -14,7 +14,9 @@ import {
   SHIELDS,
 } from './adventurerTables'
 
-const STAR_ICONS = ['\u{1F7C0}', '\u{1F7C4}', '✶', '✹']
+const STAR_ICONS = ['\u{1F7C0}', '\u{1F7C4}', '✶', '✹'].map(
+  (s) => `<span style="font-size:1.3em">${s}</span>`,
+)
 
 export const variants: VariantConfig[] = [
   {

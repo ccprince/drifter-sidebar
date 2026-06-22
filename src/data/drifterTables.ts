@@ -1,6 +1,12 @@
 import type { TableData } from '../types/game'
 
-export const SUIT_ICONS = ['✕', '♣', '♦', '♥', '♠']
+export const SUIT_ICONS = [
+  '✕',
+  '<span style="font-size:1.3em">♣</span>',
+  '<span style="font-size:1.3em">♦</span>',
+  '<span style="font-size:1.3em">♥</span>',
+  '<span style="font-size:1.3em">♠</span>',
+]
 const SUIT_LABELS = ['None', 'Low', 'Moderate', 'High', 'Highest']
 
 export const combatTable: TableData = {
