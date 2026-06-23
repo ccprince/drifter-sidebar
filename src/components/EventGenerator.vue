@@ -79,7 +79,12 @@ function roll() {
 }
 
 .status-btn {
-  padding: 0.35rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
   font-size: 1.35rem;
   border: 1px solid var(--color-border);
   border-radius: 4px;
@@ -133,5 +138,15 @@ function roll() {
   font-size: 0.78rem;
   color: var(--color-heading);
   font-style: italic;
+}
+</style>
+
+<style>
+.status-btn span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  line-height: 1;
 }
 </style>
