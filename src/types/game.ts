@@ -26,6 +26,7 @@ export interface VariantConfig {
   statusLabel: string
   statusOptions: string[]
   tables: TableConfig[]
+  poiLabel: string
   equipmentLabel: string
 }
 

@@ -58,7 +58,10 @@ This is the simplest part. It just needs a tab for each of the tables (3-4, depe
 
 ### Points of Interest
 
-There are five slots for points of interest. Each one has:
+The section title is variant-specific: "Points of Interest" for Drifter and Adventurer,
+"Sectors of Interest" for Star Drifter.
+
+There are five slots. Each one has:
 
 - Name (free text)
 - Hex number (formatted like "02-34")

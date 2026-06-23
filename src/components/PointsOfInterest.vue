@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useGameStore } from '../stores/game'
 import PoiSlot from './PoiSlot.vue'
+
+const store = useGameStore()
+const title = computed(() => store.variant.poiLabel)
 </script>
 
 <template>
   <section class="poi-section">
-    <h2 class="section-title">Points of Interest</h2>
+    <h2 class="section-title">{{ title }}</h2>
     <div class="poi-list">
       <PoiSlot v-for="i in 5" :key="i" :index="i - 1" />
     </div>
