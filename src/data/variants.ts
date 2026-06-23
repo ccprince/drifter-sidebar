@@ -15,7 +15,7 @@ import {
 } from './adventurerTables'
 
 const STAR_ICONS = ['\u{1F7C0}', '\u{1F7C4}', '✶', '✹'].map(
-  (s) => `<span style="font-size:1.3em">${s}</span>`,
+  (s) => `<span style="font-size:1.3em;font-family:'Noto Sans Symbols 2',sans-serif">${s}</span>`,
 )
 
 export const variants: VariantConfig[] = [
