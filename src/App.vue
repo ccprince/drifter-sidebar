@@ -3,6 +3,7 @@ import AppBar from './components/AppBar.vue'
 import EventGenerator from './components/EventGenerator.vue'
 import TablesSection from './components/TablesSection.vue'
 import PointsOfInterest from './components/PointsOfInterest.vue'
+import EquipmentSection from './components/EquipmentSection.vue'
 </script>
 
 <template>
@@ -12,6 +13,7 @@ import PointsOfInterest from './components/PointsOfInterest.vue'
       <EventGenerator />
       <TablesSection />
       <PointsOfInterest />
+      <EquipmentSection />
     </main>
   </div>
 </template>

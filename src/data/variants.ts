@@ -24,6 +24,7 @@ export const variants: VariantConfig[] = [
     name: 'Drifter',
     statusLabel: 'Bounty',
     statusOptions: SUIT_ICONS,
+    equipmentLabel: 'Equipment',
     tables: [
       { id: 'combat', label: 'Combat', data: drifterCombat },
       { id: 'skill', label: 'Skill', data: drifterSkill },
@@ -36,6 +37,7 @@ export const variants: VariantConfig[] = [
     name: 'Star Drifter',
     statusLabel: 'Notoriety',
     statusOptions: STAR_ICONS,
+    equipmentLabel: 'Auxiliary',
     tables: [
       { id: 'combat', label: 'Combat', data: starCombat },
       { id: 'skill', label: 'Skill', data: starSkill },
@@ -47,6 +49,7 @@ export const variants: VariantConfig[] = [
     name: 'Adventurer',
     statusLabel: 'Aura Shield',
     statusOptions: SHIELDS.slice(1),
+    equipmentLabel: 'Items',
     tables: [
       { id: 'combat', label: 'Combat', data: advCombat },
       { id: 'skill', label: 'Skill', data: advSkill },

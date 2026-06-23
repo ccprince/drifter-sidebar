@@ -26,10 +26,16 @@ export interface VariantConfig {
   statusLabel: string
   statusOptions: string[]
   tables: TableConfig[]
+  equipmentLabel: string
 }
 
 export interface PoiEntry {
   name: string
   hex: string
+  event: string
+}
+
+export interface EquipmentEntry {
+  name: string
   event: string
 }

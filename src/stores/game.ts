@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import type { GameVariant, PoiEntry } from '../types/game'
+import type { GameVariant, PoiEntry, EquipmentEntry } from '../types/game'
 import { variants, defaultVariant } from '../data/variants'
 
 const STORAGE_KEY = 'drifter-sidebar'
@@ -9,11 +9,16 @@ function emptyPoi(): PoiEntry {
   return { name: '', hex: '', event: '' }
 }
 
+function emptyEquipment(): EquipmentEntry {
+  return { name: '', event: '' }
+}
+
 export const useGameStore = defineStore('game', () => {
   const variantId = ref<GameVariant>(defaultVariant!.id)
   const statusIndex = ref(0)
   const lastEvent = ref<string | null>(null)
   const poi = ref<PoiEntry[]>(Array.from({ length: 5 }, emptyPoi))
+  const equipment = ref<EquipmentEntry[]>(Array.from({ length: 5 }, emptyEquipment))
 
   const variant = computed(() => variants.find((v) => v.id === variantId.value)!)
 
@@ -22,6 +27,7 @@ export const useGameStore = defineStore('game', () => {
     statusIndex.value = 0
     lastEvent.value = null
     poi.value = Array.from({ length: 5 }, emptyPoi)
+    equipment.value = Array.from({ length: 5 }, emptyEquipment)
     persist()
   }
 
@@ -45,10 +51,25 @@ export const useGameStore = defineStore('game', () => {
     persist()
   }
 
+  function updateEquipment(index: number, updates: Partial<EquipmentEntry>) {
+    equipment.value[index] = { ...equipment.value[index], ...updates } as EquipmentEntry
+    persist()
+  }
+
+  function clearEquipment(index: number) {
+    equipment.value[index] = emptyEquipment()
+    persist()
+  }
+
   function persist() {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ variantId: variantId.value, statusIndex: statusIndex.value, poi: poi.value }),
+      JSON.stringify({
+        variantId: variantId.value,
+        statusIndex: statusIndex.value,
+        poi: poi.value,
+        equipment: equipment.value,
+      }),
     )
   }
 
@@ -60,6 +81,7 @@ export const useGameStore = defineStore('game', () => {
         variantId?: GameVariant
         statusIndex?: number
         poi?: PoiEntry[]
+        equipment?: EquipmentEntry[]
       }
       if (data.variantId && variants.some((v) => v.id === data.variantId)) {
         variantId.value = data.variantId
@@ -74,6 +96,9 @@ export const useGameStore = defineStore('game', () => {
       if (Array.isArray(data.poi) && data.poi.length === 5) {
         poi.value = data.poi
       }
+      if (Array.isArray(data.equipment) && data.equipment.length === 5) {
+        equipment.value = data.equipment
+      }
     } catch {
       // ignore malformed storage
     }
@@ -81,5 +106,5 @@ export const useGameStore = defineStore('game', () => {
 
   load()
 
-  return { variantId, statusIndex, lastEvent, poi, variant, selectVariant, setStatus, setLastEvent, updatePoi, clearPoi }
+  return { variantId, statusIndex, lastEvent, poi, equipment, variant, selectVariant, setStatus, setLastEvent, updatePoi, clearPoi, updateEquipment, clearEquipment }
 })

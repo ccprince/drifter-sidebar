@@ -13,13 +13,14 @@ the PDF of the rulebook on the other side, and manage the map and other stat she
 two PDFs fit nicely on a wide-screen monitor.
 
 For the most part, I can easily keep track of the game state plastic counters on the stat sheet.
-However, there is a list of "points of interest" that changes over the course of the game -- keeping
-track of those is pretty simple, except that it requires a lot erasing and re-writing the same
-section of the stat sheet. Having a digital notepad to keep track of this would be convenient. But,
-taking up that space on the screen steals space from the PDFs.
+However, there is a list of "points of interest" that changes over the course of the game, as well
+as a list of equipement in the player's possession. Keeping track of those is pretty simple, except
+that it requires a lot erasing and re-writing the same section of the stat sheet. Having a digital
+notepad to keep track of this would be convenient. But, taking up that space on the screen steals
+space from the PDFs.
 
-I want to build a tool that can provide this points-of-interest notepad, and the contents of the
-reference sheet, in the space where the reference sheet currently goes.
+I want to build a tool that can provide this notepad, and the contents of the reference sheet, in
+the space where the reference sheet currently goes.
 
 ## Reference tables
 
@@ -36,11 +37,12 @@ refernce, is sufficient.
 
 ## App Layout
 
-The app should have three sections, stacked vertically:
+The app should have four sections, stacked vertically:
 
 - Event Generator
 - Tables
 - Points of Interest
+- Equipment
 
 ### Event Generator
 
@@ -63,6 +65,19 @@ There are five slots for points of interest. Each one has:
 - Event number (just like the results of the Event Generator)
 
 Each entry should also have a "clear" button to remove a point of interest, once it is resolved.
+
+### Equipment
+
+There are five slots for tracking the player's equipment. Each one has:
+
+- Name (free text)
+- Event number (just like the results of the Event Generator)
+
+Each entry should also have a "clear" button. The section title is variant-specific:
+
+- Drifter → Equipment
+- Star Drifter → Auxiliary
+- Adventurer → Items
 
 ## Tech stack
 
