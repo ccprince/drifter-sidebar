@@ -1,54 +1,49 @@
-# drifter-sidebar
+# Drifter Sidebar
 
-This template should help get you started developing with Vue 3 in Vite.
+A browser-based companion app for the solo tabletop games **Drifter**, **Star Drifter**, and
+**Adventurer**. It replaces the physical reference sheet and provides a digital notepad, designed to
+sit alongside your PDF rulebook on a widescreen monitor.
 
-## Recommended IDE Setup
+## Features
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Event Generator** — rolls events automatically by cross-referencing your current status (bounty /
+  notoriety / aura shield) with the event table for your variant
+- **Reference Tables** — tabbed view of combat, skill, and treasure tables
+- **Points of Interest / Sectors of Interest** — five named slots with hex number and event number,
+  persisted across sessions
+- **Equipment / Auxiliary / Items** — five slots for tracking gear, also persisted
+- **Multi-variant** — supports all three game variants; switching variant starts a fresh game
 
-## Recommended Browser Setup
+## Tech stack
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- TypeScript + Vue 3
+- Pinia for state management
+- Vite build tooling
+- Vitest for unit tests
+- Browser-only, no backend — state persisted to `localStorage`
+- PWA-ready (installable, offline support)
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Getting started
 
 ```sh
 pnpm install
+pnpm dev        # start dev server at http://localhost:5173
 ```
 
-### Compile and Hot-Reload for Development
+## Commands
 
 ```sh
-pnpm dev
+pnpm dev          # start dev server (Vite)
+pnpm build        # type-check + production build
+pnpm preview      # preview production build
+pnpm test:unit    # run Vitest unit tests
+pnpm lint         # oxlint + eslint (with --fix)
+pnpm format       # prettier over src/
+pnpm type-check   # vue-tsc only
 ```
 
-### Type-Check, Compile and Minify for Production
+## IDE setup
 
-```sh
-pnpm build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-pnpm test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
-```
+[VS Code](https://code.visualstudio.com/) with the
+[Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) extension.
+Vetur should be disabled if installed.
