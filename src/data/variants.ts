@@ -27,6 +27,15 @@ export const variants: VariantConfig[] = [
     statusOptions: SUIT_ICONS,
     poiLabel: 'Points of Interest',
     equipmentLabel: 'Equipment',
+    weaponsLabel: 'Weapons',
+    weaponSymbols: SUIT_ICONS,
+    weaponSlots: [
+      { name: 'Fists', symbol: 0 },
+      { name: 'Pistol', symbol: 2 },
+      { name: '', symbol: null },
+      { name: '', symbol: null },
+    ],
+    hasArmor: false,
     tables: [
       { id: 'combat', label: 'Combat', data: drifterCombat },
       { id: 'skill', label: 'Skill', data: drifterSkill },
@@ -41,6 +50,14 @@ export const variants: VariantConfig[] = [
     statusOptions: STAR_ICONS,
     poiLabel: 'Sectors of Interest',
     equipmentLabel: 'Auxiliary',
+    weaponsLabel: 'Weapons',
+    weaponSymbols: STAR_ICONS,
+    weaponSlots: [
+      { name: 'Ray Gun', symbol: 0 },
+      { name: '', symbol: null },
+      { name: '', symbol: null },
+    ],
+    hasArmor: false,
     tables: [
       { id: 'combat', label: 'Combat', data: starCombat },
       { id: 'skill', label: 'Skill', data: starSkill },
@@ -54,6 +71,10 @@ export const variants: VariantConfig[] = [
     statusOptions: SHIELDS.slice(1),
     poiLabel: 'Points of Interest',
     equipmentLabel: 'Items',
+    weaponsLabel: 'Weapon & Armor',
+    weaponSymbols: SHIELDS,
+    weaponSlots: [{ name: '', symbol: null }],
+    hasArmor: true,
     tables: [
       { id: 'combat', label: 'Combat', data: advCombat },
       { id: 'skill', label: 'Skill', data: advSkill },

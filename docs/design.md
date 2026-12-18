@@ -42,6 +42,7 @@ The app should have four sections, stacked vertically:
 - Event Generator
 - Tables
 - Points of Interest
+- Weapons
 - Equipment
 
 ### Event Generator
@@ -68,6 +69,20 @@ There are five slots. Each one has:
 - Event number (just like the results of the Event Generator)
 
 Each entry should also have a "clear" button to remove a point of interest, once it is resolved.
+
+### Weapons
+
+Each weapon slot has a name (free text) and a symbol, chosen from a row of radio-style buttons.
+Slots that start out blank start with no symbol selected; the clear button returns them to that state. The slot count,
+symbols, and starting values depend on the variant. The clear button resets a slot to its starting
+values.
+
+- Drifter → "Weapons": four slots, each with a suit (✕ ♣ ♦ ♥ ♠). Slot 1 starts as Fists (✕), slot 2
+  as Pistol (♦).
+- Star Drifter → "Weapons": three slots, each with a star (the Notoriety symbols). Slot 1 starts as
+  Ray Gun (three-pointed star).
+- Adventurer → "Weapon & Armor": one weapon slot with a shield symbol, plus an armor slot with a
+  name and an event number.
 
 ### Equipment
 

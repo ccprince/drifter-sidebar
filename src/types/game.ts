@@ -28,6 +28,10 @@ export interface VariantConfig {
   tables: TableConfig[]
   poiLabel: string
   equipmentLabel: string
+  weaponsLabel: string
+  weaponSymbols: string[]
+  weaponSlots: WeaponEntry[]
+  hasArmor: boolean
 }
 
 export interface PoiEntry {
@@ -37,6 +41,17 @@ export interface PoiEntry {
 }
 
 export interface EquipmentEntry {
+  name: string
+  event: string
+}
+
+export interface WeaponEntry {
+  name: string
+  /** Index into the variant's weaponSymbols, or null when no symbol is selected */
+  symbol: number | null
+}
+
+export interface ArmorEntry {
   name: string
   event: string
 }

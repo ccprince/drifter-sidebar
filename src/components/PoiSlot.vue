@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useGameStore } from '../stores/game'
+import { formatEventBlur, formatEventInput } from '../utils/eventFormat'
 
 const props = defineProps<{ index: number }>()
 const store = useGameStore()
@@ -37,13 +38,7 @@ function onHexBlur(event: Event) {
 
 function onEventInput(event: Event) {
   const input = event.target as HTMLInputElement
-  let val = input.value
-  if (val.startsWith('e')) {
-    val = 'E' + val.slice(1)
-  }
-  if (/^\d+$/.test(val)) {
-    val = 'E' + val.slice(0, 3)
-  }
+  const val = formatEventInput(input.value)
   if (val !== input.value) {
     input.value = val
   }
@@ -52,14 +47,7 @@ function onEventInput(event: Event) {
 
 function onEventBlur(event: Event) {
   const input = event.target as HTMLInputElement
-  let val = input.value
-  if (/^\d+$/.test(val)) {
-    val = 'E' + val.slice(0, 3)
-  }
-  const match = val.match(/^E(\d{1,3})$/)
-  if (match) {
-    val = 'E' + match[1]!.padStart(3, '0')
-  }
+  const val = formatEventBlur(input.value)
   if (val !== input.value) {
     input.value = val
     updateField('event', val)
@@ -95,12 +83,7 @@ function onEventBlur(event: Event) {
       @input="onEventInput($event)"
       @blur="onEventBlur($event)"
     />
-    <button
-      class="clear-btn"
-      :disabled="isEmpty"
-      title="Clear slot"
-      @click="store.clearPoi(index)"
-    >
+    <button class="clear-btn" :disabled="isEmpty" title="Clear slot" @click="store.clearPoi(index)">
       ✕
     </button>
   </div>

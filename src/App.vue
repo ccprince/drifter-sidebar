@@ -3,6 +3,7 @@ import AppBar from './components/AppBar.vue'
 import EventGenerator from './components/EventGenerator.vue'
 import TablesSection from './components/TablesSection.vue'
 import PointsOfInterest from './components/PointsOfInterest.vue'
+import WeaponsSection from './components/WeaponsSection.vue'
 import EquipmentSection from './components/EquipmentSection.vue'
 </script>
 
@@ -13,6 +14,7 @@ import EquipmentSection from './components/EquipmentSection.vue'
       <EventGenerator />
       <TablesSection />
       <PointsOfInterest />
+      <WeaponsSection />
       <EquipmentSection />
     </main>
   </div>
