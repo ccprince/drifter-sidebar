@@ -28,6 +28,8 @@ export interface VariantConfig {
   tables: TableConfig[]
   poiLabel: string
   equipmentLabel: string
+  /** Maximum total number of items (counting quantities), or null for no limit */
+  itemLimit: number | null
   weaponsLabel: string
   weaponSymbols: string[]
   weaponSlots: WeaponEntry[]
@@ -43,6 +45,8 @@ export interface PoiEntry {
 export interface EquipmentEntry {
   name: string
   event: string
+  /** How many of this item the player has; always at least 1 */
+  qty: number
 }
 
 export interface WeaponEntry {

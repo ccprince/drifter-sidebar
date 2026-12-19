@@ -59,8 +59,8 @@ This is the simplest part. It just needs a tab for each of the tables (3-4, depe
 
 ### Points of Interest
 
-The section title is variant-specific: "Points of Interest" for Drifter and Adventurer,
-"Sectors of Interest" for Star Drifter.
+The section title is variant-specific: "Points of Interest" for Drifter and Adventurer, "Sectors of
+Interest" for Star Drifter.
 
 There are five slots. Each one has:
 
@@ -73,9 +73,9 @@ Each entry should also have a "clear" button to remove a point of interest, once
 ### Weapons
 
 Each weapon slot has a name (free text) and a symbol, chosen from a row of radio-style buttons.
-Slots that start out blank start with no symbol selected; the clear button returns them to that state. The slot count,
-symbols, and starting values depend on the variant. The clear button resets a slot to its starting
-values.
+Slots that start out blank start with no symbol selected; the clear button returns them to that
+state. The slot count, symbols, and starting values depend on the variant. The clear button resets a
+slot to its starting values.
 
 - Drifter → "Weapons": four slots, each with a suit (✕ ♣ ♦ ♥ ♠). Slot 1 starts as Fists (✕), slot 2
   as Pistol (♦).
@@ -86,12 +86,27 @@ values.
 
 ### Equipment
 
-There are five slots for tracking the player's equipment. Each one has:
+Each row tracks one kind of item the player has:
 
 - Name (free text)
+- Quantity, shown as a spinner between the name and event fields only while it is above 1. Typing a
+  name ending in `xN` (e.g. "Apple x3") sets the quantity when the name is committed (blur or
+  Enter); the suffix is removed from the name. A name that just ends in a number ("Mk 2") is left
+  alone.
 - Event number (just like the results of the Event Generator)
+- A remove button, which removes the item entirely regardless of quantity.
 
-Each entry should also have a "clear" button. The section title is variant-specific:
+How many items the player can carry depends on the variant:
+
+- Drifter and Star Drifter have no limit. The list starts with one blank row, and there is always
+  one blank row after the last item. Removing an item removes its row.
+- Adventurer allows five items in total, counting quantities. The list shows one blank row per free
+  slot, so it starts with five, and an item with quantity 3 leaves room for two more. The spinner's
+  "+" is disabled once the total reaches five, and an `xN` entry that would exceed the limit is
+  reduced to fit (with a brief highlight).
+
+Items always fill from the top; removing one moves the rest up. The section title is
+variant-specific:
 
 - Drifter → Equipment
 - Star Drifter → Auxiliary

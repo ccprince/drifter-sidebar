@@ -27,6 +27,7 @@ export const variants: VariantConfig[] = [
     statusOptions: SUIT_ICONS,
     poiLabel: 'Points of Interest',
     equipmentLabel: 'Equipment',
+    itemLimit: null,
     weaponsLabel: 'Weapons',
     weaponSymbols: SUIT_ICONS,
     weaponSlots: [
@@ -50,6 +51,7 @@ export const variants: VariantConfig[] = [
     statusOptions: STAR_ICONS,
     poiLabel: 'Sectors of Interest',
     equipmentLabel: 'Auxiliary',
+    itemLimit: null,
     weaponsLabel: 'Weapons',
     weaponSymbols: STAR_ICONS,
     weaponSlots: [
@@ -71,6 +73,7 @@ export const variants: VariantConfig[] = [
     statusOptions: SHIELDS.slice(1),
     poiLabel: 'Points of Interest',
     equipmentLabel: 'Items',
+    itemLimit: 5,
     weaponsLabel: 'Weapon & Armor',
     weaponSymbols: SHIELDS,
     weaponSlots: [{ name: '', symbol: null }],
